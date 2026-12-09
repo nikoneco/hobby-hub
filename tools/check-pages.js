@@ -50,7 +50,8 @@ assert(!studyHtml.includes('gas-run-shim.js'), 'Study Finder must not be generat
 for (const [slug, target, title] of [
   ['room-library', 'https://nikoneco.github.io/hobby-room-library-PWA/', '趣味部屋図書館'],
   ['celestiframe', 'https://nikoneco.github.io/CelestiFrame/', 'CelestiFrame'],
-  ['sudoku', 'https://nikoneco.github.io/Sudoku/', '数独']
+  ['sudoku', 'https://nikoneco.github.io/Sudoku/', '数独'],
+  ['puzzle-library', 'https://nikoneco.github.io/Puzzle-Library/', '謎解き図書館']
 ]) {
   const legacyHtml = readGenerated(slug + '/index.html');
   assert(!legacyHtml.includes('<iframe'), title + ' must not embed an iframe');
@@ -76,18 +77,14 @@ for (const [id, category, target] of [
   ['lifeboard', 'daily', './lifeboard/'],
   ['izakaya_scout', 'daily', './izakaya-scout/'],
   ['household_account_book', 'daily', 'https://nikoneco.github.io/household-account-book/'],
-  ['puzzle_library', 'game', './puzzle-library/']
+  ['puzzle_library', 'game', 'https://nikoneco.github.io/Puzzle-Library/']
 ]) {
   const module = hubCatalog.find((entry) => entry.module_id === id);
   assert(module?.enabled === true && module.category === category && module.target_url === target,
     'Wrong category or destination for HUB module ' + id);
 }
-const puzzleLibrary = readGenerated('puzzle-library/index.html');
 assert(hubCatalog.find((module) => module.module_id === 'puzzle_library')?.module_name === '謎解き図書館',
   'The game catalog entry must be named 謎解き図書館');
-assert(puzzleLibrary.includes('<iframe title="謎解き図書館" src="https://nikoneco.github.io/Puzzle-Library/">'),
-  'The puzzle library relay must embed the published collection');
-assert(!puzzleLibrary.includes('<button'), 'The puzzle library relay must leave back navigation to the browser');
 
 for (const relativePath of ['index.html', 'izakaya-scout/index.html', 'lifeboard/index.html']) {
   const html = readGenerated(relativePath);
@@ -107,7 +104,7 @@ assert(Array.isArray(manifest.icons) && manifest.icons.length >= 2, 'manifest mu
 
 const sw = readGenerated('sw.js');
 const appShell = vm.runInNewContext(sw + '\nAPP_SHELL;', { self: { addEventListener() {} } });
-assert(appShell.includes('/hobby-hub/puzzle-library/'), 'Service Worker must cache the puzzle library relay');
+assert(appShell.includes('/hobby-hub/puzzle-library/'), 'Service Worker must cache the legacy puzzle library redirect');
 for (const [, url] of hubHtml.matchAll(/(?:src|href)="\.\/(assets\/[^"]+\?v=[^"]+)"/g)) {
   if (!url.startsWith('assets/icons/')) {
     assert(appShell.includes('/hobby-hub/' + url), 'Service Worker must cache root resource ' + url);

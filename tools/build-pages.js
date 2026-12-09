@@ -100,7 +100,7 @@ const APPS = [
             enabled: true,
             display_order: 7,
             icon: 'grid',
-            target_url: './' + PUZZLE_LIBRARY.path
+            target_url: PUZZLE_LIBRARY.src
           },
           {
             module_id: 'household_account_book',
@@ -312,7 +312,7 @@ function inlineIncludes(app, html) {
 function writeSharedPwaFiles() {
   ensureDir(path.join(DOCS, PUZZLE_LIBRARY.path));
   fs.writeFileSync(path.join(DOCS, PUZZLE_LIBRARY.path, 'index.html'),
-    buildExternalAppShell(PUZZLE_LIBRARY), 'utf8');
+    buildRedirectAppShell(PUZZLE_LIBRARY), 'utf8');
   ensureDir(path.join(DOCS, '737-study-finder'));
   fs.writeFileSync(path.join(DOCS, '737-study-finder', 'index.html'), buildRedirectAppShell({
     title: '737 Study Finder',
@@ -592,41 +592,6 @@ function buildOfflineHtml() {
       <p>趣味HUBの入口は開けますが、GASから最新データを読むには通信が必要です。接続が戻ったら再読み込みしてね。</p>
       <p><a href="./">趣味HUBへ戻る</a></p>
     </main>
-  </body>
-</html>`;
-}
-
-function buildExternalAppShell(app) {
-  return `<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>${escapeAttr(app.title)}</title>
-    <link rel="manifest" href="../manifest.webmanifest">
-    <meta name="theme-color" content="${escapeAttr(app.themeColor)}">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="${escapeAttr(app.title)}">
-    <style>
-      html,
-      body {
-        margin: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: ${app.themeColor};
-      }
-      iframe {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border: 0;
-        background: ${app.themeColor};
-      }
-    </style>
-  </head>
-  <body>
-    <iframe title="${escapeAttr(app.title)}" src="${escapeAttr(app.src)}"></iframe>
   </body>
 </html>`;
 }
