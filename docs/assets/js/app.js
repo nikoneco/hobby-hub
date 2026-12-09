@@ -30,7 +30,7 @@ const stops = {
     apps: ["room_library"]
   },
   games: {
-    description: "数独やArrowFinderなどのパズルを集めた図書館。",
+    description: "数独や矢印パズルなどを集めた、謎解きゲームの図書館。",
     apps: ["puzzle_library"]
   },
   aviation: {

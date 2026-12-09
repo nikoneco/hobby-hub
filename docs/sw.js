@@ -1,4 +1,4 @@
-const CACHE_NAME = "hobby-hub-pwa-content-8c56fe59c127";
+const CACHE_NAME = "hobby-hub-pwa-content-f1785e65ed9a";
 const APP_SHELL = [
   "/hobby-hub/",
   "/hobby-hub/index.html",
@@ -7,11 +7,11 @@ const APP_SHELL = [
   "/hobby-hub/assets/icons/icon-192.png",
   "/hobby-hub/assets/icons/icon-512.png",
   "/hobby-hub/assets/hobby-hub-night-librarian.webp",
-  "/hobby-hub/assets/css/app.css?v=content-8c56fe59c127",
-  "/hobby-hub/assets/css/pwa.css?v=content-8c56fe59c127",
-  "/hobby-hub/assets/js/flavor-messages.js?v=content-8c56fe59c127",
-  "/hobby-hub/assets/js/app.js?v=content-8c56fe59c127",
-  "/hobby-hub/assets/js/pwa-client.js?v=content-8c56fe59c127",
+  "/hobby-hub/assets/css/app.css?v=content-f1785e65ed9a",
+  "/hobby-hub/assets/css/pwa.css?v=content-f1785e65ed9a",
+  "/hobby-hub/assets/js/flavor-messages.js?v=content-f1785e65ed9a",
+  "/hobby-hub/assets/js/app.js?v=content-f1785e65ed9a",
+  "/hobby-hub/assets/js/pwa-client.js?v=content-f1785e65ed9a",
   "/hobby-hub/assets/night-study/aviation-arrival.webp",
   "/hobby-hub/assets/night-study/bookshelf-arrival.webp",
   "/hobby-hub/assets/night-study/bookshelf-before.webp",
