@@ -30,8 +30,8 @@ const stops = {
     apps: ["room_library"]
   },
   games: {
-    description: "矢印のパズルや数独で、ひと休み。",
-    apps: ["arrow_journey", "sudoku"]
+    description: "数独やArrowFinderなどのパズルを集めた図書館。",
+    apps: ["puzzle_library"]
   },
   aviation: {
     description: "737-800の問題や学習ノートを探して、理解を深める。",
@@ -140,9 +140,13 @@ function normalizeRecentHistory(value) {
   for (const item of value) {
     if (!item || typeof item.moduleId !== "string" || !item.moduleId
       || !Number.isFinite(item.lastOpened) || item.lastOpened <= 0) continue;
-    const existing = entries.get(item.moduleId);
+    // The two former game entries now share the library's recent-app entry.
+    const moduleId = item.moduleId === "sudoku" || item.moduleId === "arrow_journey"
+      ? "puzzle_library"
+      : item.moduleId;
+    const existing = entries.get(moduleId);
     if (!existing || item.lastOpened > existing.lastOpened) {
-      entries.set(item.moduleId, { moduleId: item.moduleId, lastOpened: item.lastOpened });
+      entries.set(moduleId, { moduleId, lastOpened: item.lastOpened });
     }
   }
   return [...entries.values()].sort((a, b) => b.lastOpened - a.lastOpened).slice(0, 3);

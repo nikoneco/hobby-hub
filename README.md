@@ -4,8 +4,8 @@
 
 ## ランチャー画面
 
-- 書斎の5つの入口から、アプリごとの演出と紹介を表示します。「アプリ一覧」から全9件を開けます。
-- LifeBoard と居酒屋ScoutはHUB配下で開きます。家計簿や Arrow Journey などは各アプリの公開先へ移動します。
+- 書斎の5つの入口から、アプリごとの演出と紹介を表示します。「アプリ一覧」から全8件を開けます。
+- LifeBoard、居酒屋Scout、謎解き図書館はHUB配下で開きます。家計簿などは各アプリの公開先へ移動します。
 - アプリ一覧には、端末の `localStorage` に保存した最近使ったアプリを最大3件表示します。
 - 司書さんを押すと、端末の時刻に合わせて朝・昼・夜・深夜それぞれ20種類からセリフを選びます。直近5回のセリフは次の抽選から除外します。
 
@@ -53,6 +53,7 @@ PDF抽出・CSV生成・データ検証・GAS操作は独立したStudy Finder�
 
 ## 趣味HUBの外部PWAリンク方針
 
-- ユーザー指定により、737 Study Finder・趣味部屋図書館・CelestiFrame・数独・家計簿・Arrow Journeyは、それぞれの独立PWAのURLへ直接移動します。
+- 737 Study Finder・趣味部屋図書館・CelestiFrame・家計簿は、それぞれの独立PWAのURLへ直接移動します。
+- 書斎と一覧のゲーム入口は謎解き図書館に集約し、`/hobby-hub/puzzle-library/` 内で公開版を表示します。
 - 旧HUB内の `737-study-finder/`・`room-library/`・`celestiframe/`・`sudoku/` は、iframeを使わず各PWAへ転送します。旧URLとStudy Finderの互換画像は維持します。
 - 旧URLの転送ページはService Workerのキャッシュ対象として維持し、更新時に古いiframeページから切り替えます。

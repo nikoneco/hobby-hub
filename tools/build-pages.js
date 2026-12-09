@@ -11,6 +11,12 @@ const HUB_ART = 'assets/night-study';
 const HUB_STYLES = ['assets/css/app.css', 'assets/css/pwa.css'];
 const HUB_SCRIPTS = ['assets/js/flavor-messages.js', 'assets/js/app.js', 'assets/js/pwa-client.js'];
 const HUB_THEME = '#10131b';
+const PUZZLE_LIBRARY = {
+  path: 'puzzle-library/',
+  title: '謎解き図書館',
+  src: 'https://nikoneco.github.io/Puzzle-Library/',
+  themeColor: HUB_THEME
+};
 
 const APPS = [
   {
@@ -87,14 +93,14 @@ const APPS = [
             target_url: 'https://script.google.com/macros/s/AKfycbzO_TsuxIRSqSn5a-YOGyOPDRgaJNHZRDr_8GZpGCOMhYkzLg5QIa3kcli8ETOx1fmEKQ/exec'
           },
           {
-            module_id: 'sudoku',
-            module_name: '数独',
+            module_id: 'puzzle_library',
+            module_name: PUZZLE_LIBRARY.title,
             category: 'game',
-            description: '数字を埋めて楽しむ数独パズル',
+            description: '数独や矢印パズルなど、ひと息つける謎解きゲーム集',
             enabled: true,
             display_order: 7,
             icon: 'grid',
-            target_url: 'https://nikoneco.github.io/Sudoku/'
+            target_url: './' + PUZZLE_LIBRARY.path
           },
           {
             module_id: 'household_account_book',
@@ -105,16 +111,6 @@ const APPS = [
             display_order: 8,
             icon: 'wallet',
             target_url: 'https://nikoneco.github.io/household-account-book/'
-          },
-          {
-            module_id: 'arrow_journey',
-            module_name: 'Arrow Journey',
-            category: 'game',
-            description: '矢印のパズルゲーム',
-            enabled: true,
-            display_order: 9,
-            icon: 'arrow',
-            target_url: 'https://nikoneco.github.io/Arrow-Journey/'
           }
         ]
       }
@@ -314,6 +310,9 @@ function inlineIncludes(app, html) {
 }
 
 function writeSharedPwaFiles() {
+  ensureDir(path.join(DOCS, PUZZLE_LIBRARY.path));
+  fs.writeFileSync(path.join(DOCS, PUZZLE_LIBRARY.path, 'index.html'),
+    buildExternalAppShell(PUZZLE_LIBRARY), 'utf8');
   ensureDir(path.join(DOCS, '737-study-finder'));
   fs.writeFileSync(path.join(DOCS, '737-study-finder', 'index.html'), buildRedirectAppShell({
     title: '737 Study Finder',
@@ -686,6 +685,7 @@ function buildServiceWorker() {
     PAGES_BASE + 'celestiframe/index.html',
     PAGES_BASE + 'jack-load/index.html',
     PAGES_BASE + 'sudoku/index.html',
+    PAGES_BASE + PUZZLE_LIBRARY.path,
     PAGES_BASE + '737-study-finder/index.html',
 
 
